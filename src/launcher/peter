@@ -7,6 +7,23 @@ echo
 
 if [ -z "$1" ]; then
     echo "Launching interactive mode..."
+    echo
+    echo "Available Modules"
+    echo "-----------------"
+
+    for module in src/modules/*; do
+        basename "$module"
+    done
+
 else
-    echo "Requested module: $1"
+    echo "Loading module: $1"
+    echo
+
+    MODULE_PATH="src/modules/$1/module.sh"
+
+    if [ -f "$MODULE_PATH" ]; then
+        bash "$MODULE_PATH"
+    else
+        echo "Error: Module '$1' not found."
+    fi
 fi
