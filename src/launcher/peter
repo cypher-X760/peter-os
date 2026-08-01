@@ -1,7 +1,12 @@
-#!/data/data/com.termux/files/usr/bin/bash
+ #!/data/data/com.termux/files/usr/bin/bash
 
 echo "=================================="
 echo "        Peter OS v0.0.0"
 echo "=================================="
 echo
-echo "Launcher initialized successfully."
+
+if [ -z "$1" ]; then
+    echo "Launching interactive mode..."
+else
+    echo "Requested module: $1"
+fi
