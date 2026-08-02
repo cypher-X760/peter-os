@@ -3,8 +3,9 @@
 . src/core/discovery.sh
 . src/core/loader.sh
 . src/core/parser.sh
+VERSION=$(cat VERSION)
 echo "=================================="
-echo "        Peter OS v0.0.0"
+echo "        Peter OS v$VERSION"
 echo "=================================="
 echo
 
@@ -20,5 +21,5 @@ else
     echo "Loading module: $1"
     echo
 
-    load_module "$1"
+    load_module "$@"
 fi
