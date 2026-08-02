@@ -5,6 +5,7 @@
 . src/modules/storage/lib.sh
 . src/modules/study/lib.sh
 . src/modules/tasks/lib.sh
+. src/modules/notes/lib.sh
 print_header "Dashboard"
 
 echo
@@ -21,3 +22,4 @@ echo "Battery : $(battery_summary)"
 echo "Storage : $(storage_summary)"
 echo "Study   : $(study_summary)"
 echo "Tasks   : $(tasks_summary)"
+echo "Notes   : $(notes_summary)"
