@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-
+. src/core/logger.sh
 case "$1" in
 
     add)
@@ -38,12 +38,23 @@ search)
     echo "=================================="
     echo "      Search Results"
     echo "=================================="
-    grep "$2" data/notes.txt | while IFS="|" read -r DATE NOTE
-do
-    echo "[$DATE]"
-    echo "$NOTE"
-    echo
-done
+    if grep -qi "$2" data/notes.txt; then
+
+    grep -i "$2" data/notes.txt | while IFS="|" read -r DATE NOTE
+    do
+        echo "[$DATE]"
+        echo "$NOTE"
+        echo
+    done
+
+    log_info "Note search: $2"
+
+else
+
+    log_warn "No notes found for: $2"
+    echo "No matching notes found."
+
+fi
 ;;
 
 *)

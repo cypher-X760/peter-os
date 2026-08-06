@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-
+. src/core/logger.sh
 case "$1" in
     add)
 
@@ -10,7 +10,10 @@ case "$1" in
     fi
 
     echo "$2" >> data/tasks.txt
-    echo "Task added successfully."
+
+log_info "Task added: $2"
+
+echo "Task added successfully."
     ;;
 list)
     echo "=================================="
@@ -22,24 +25,28 @@ list)
     ;;
 done)
     if [ -z "$2" ]; then
-        echo "Usage:"
-        echo "  tasks done <number>"
-        exit 1
-    fi
+    log_warn "tasks done called without a task number"
+
+    echo "Usage:"
+    echo "  tasks done <number>"
+    exit 1
+fi
 
     TASK=$(sed -n "${2}p" data/tasks.txt)
 
     if [ -z "$TASK" ]; then
-        echo "Task not found."
-        exit 1
-    fi
+    log_warn "Attempt to complete non-existent task #$2"
+
+    echo "Task not found."
+    exit 1
+fi
 
     echo "$TASK" >> data/completed_tasks.txt
     sed -i "${2}d" data/tasks.txt
-
+log_info "Task completed: $TASK"
     echo "Task completed."
     ;;
-    *)
+    
       *)
     echo "Peter OS Tasks"
     echo

@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-
+. src/modules/dashboard/lib.sh
 . src/core/utils.sh
 . src/modules/battery/lib.sh
 . src/modules/storage/lib.sh
@@ -23,3 +23,7 @@ echo "Storage : $(storage_summary)"
 echo "Study   : $(study_summary)"
 echo "Tasks   : $(tasks_summary)"
 echo "Notes   : $(notes_summary)"
+
+echo
+
+dashboard_recommendations
