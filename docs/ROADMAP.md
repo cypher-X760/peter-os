@@ -1,3 +1,8 @@
+PETER OS ROADMAP
+
+v0.2 — Core Experience
+----------------------
+
 ✔ Core Framework
 ✔ Dashboard
 ✔ Battery
@@ -5,8 +10,29 @@
 ✔ Study
 ✔ Tasks
 ✔ Notes
+✔ Settings
+✔ Doctor
+✔ Help
+✔ Aliases
+✔ Themes
+✔ Interactive Shell
+✔ Command Suggestions
 
-Next:
-□ Settings
+
+v0.3 — Architecture & Reliability
+----------------------------------
+
+□ Module Metadata
+□ Improved Module Discovery
+□ Module Validation
+□ Configuration System
+□ Core Tests
+□ Error Handling
+□ Documentation Cleanup
+
+
+v0.4 — Extensibility
+--------------------
+
 □ Plugin System
 □ Package Manager
