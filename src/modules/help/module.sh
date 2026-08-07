@@ -1,7 +1,8 @@
-#!/bin/bash
+#!/data/data/com.termux/files/usr/bin/bash
+
+. src/core/ui.sh
 
 # Peter OS - Help Module
-
 show_help() {
   print_header "Peter OS Help"
   echo "Usage: peter <module> [command] [options]"
