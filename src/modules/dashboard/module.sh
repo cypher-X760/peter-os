@@ -6,6 +6,7 @@
 . src/modules/study/lib.sh
 . src/modules/tasks/lib.sh
 . src/modules/notes/lib.sh
+. src/core/ui.sh
 print_header "Dashboard"
 
 echo

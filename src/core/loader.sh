@@ -5,7 +5,7 @@ load_module() {
     MODULE_PATH="src/modules/$MODULE/module.sh"
 
     if [ -f "$MODULE_PATH" ]; then
-        bash "$MODULE_PATH" "${@:2}"
+        source "$MODULE_PATH" "${@:2}"
     else
         echo "Error: Module '$MODULE' not found."
     fi

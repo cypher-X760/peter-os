@@ -3,6 +3,10 @@
 . src/core/discovery.sh
 . src/core/loader.sh
 . src/core/parser.sh
+. src/core/theme.sh
+
+load_theme
+
 VERSION=$(cat VERSION)
 echo "=================================="
 echo "        Peter OS v$VERSION"

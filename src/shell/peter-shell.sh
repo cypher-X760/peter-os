@@ -3,6 +3,10 @@
 . src/core/history.sh
 . src/core/suggestions.sh
 . src/core/kernel.sh
+. src/core/theme.sh
+
+load_theme
+
 show_banner
 
 echo "Type 'help' for commands."
@@ -13,12 +17,9 @@ while true
 do
     printf "PeterOS> "
 
-    read -r command arguments
-FULL_COMMAND="$command"
-
-if [ -n "$arguments" ]; then
-    FULL_COMMAND="$command $arguments"
-fi
+    read -ra INPUT
+command="${INPUT[0]}"
+FULL_COMMAND="${INPUT[*]}"
 
 add_history "$FULL_COMMAND"
     case "$command" in
@@ -99,7 +100,7 @@ history)
     esac
     ;;
         *)
-            kernel_execute "$command" "$arguments"
+            kernel_execute "${INPUT[@]}"
             ;;
     esac
 

@@ -2,14 +2,19 @@
 
 resolve_alias() {
 
-    case "$1" in
-        d) echo "dashboard" ;;
-        dr) echo "doctor" ;;
-        t) echo "tasks" ;;
-        n) echo "notes" ;;
-        st) echo "study" ;;
-        set) echo "settings" ;;
-        mod) echo "module" ;;
-        *) echo "$1" ;;
-    esac
+    local command="$1"
+
+    if [ -f data/aliases.conf ]; then
+
+        while IFS='=' read -r alias actual
+        do
+            [ "$command" = "$alias" ] && {
+                echo "$actual"
+                return
+            }
+        done < data/aliases.conf
+
+    fi
+
+    echo "$command"
 }
