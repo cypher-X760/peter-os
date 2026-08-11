@@ -22,7 +22,7 @@ v0.2 — Core Experience
 v0.3 — Architecture & Reliability
 ----------------------------------
 
-□ Module Metadata
+✔ Module Metadata
 □ Improved Module Discovery
 □ Module Validation
 □ Configuration System
