@@ -1,5 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+. src/core/discovery.sh
+
 show_module_info() {
 
     MODULE="$1"
@@ -28,18 +30,16 @@ list_modules() {
     echo "=================================="
     echo
 
-    for dir in src/modules/*
+    for module in $(discover_modules)
     do
-        [ -d "$dir" ] || continue
-
-        CONF="$dir/module.conf"
+        CONF="src/modules/$module/module.conf"
 
         if [ -f "$CONF" ]; then
             . "$CONF"
 
             printf "%-15s v%s\n" "$NAME" "$VERSION"
         else
-            printf "%-15s (No metadata)\n" "$(basename "$dir")"
+            printf "%-15s (No metadata)\n" "$module"
         fi
     done
 }
