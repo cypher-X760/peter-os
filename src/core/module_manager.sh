@@ -23,6 +23,59 @@ show_module_info() {
     echo "Author      : $AUTHOR"
     echo "Description : $DESCRIPTION"
 }
+validate_module() {
+
+    MODULE="$1"
+    DIR="src/modules/$MODULE"
+
+    if [ ! -d "$DIR" ]; then
+        echo "❌ Module directory missing"
+        return 1
+    fi
+
+    if [ ! -f "$DIR/module.sh" ]; then
+        echo "❌ module.sh missing"
+        return 1
+    fi
+
+    if [ ! -f "$DIR/module.conf" ]; then
+        echo "❌ module.conf missing"
+        return 1
+    fi
+
+    (
+        unset NAME VERSION AUTHOR DESCRIPTION
+
+        . "$DIR/module.conf"
+
+        if [ -z "$NAME" ]; then
+            echo "❌ NAME missing"
+            exit 1
+        fi
+
+        if [ -z "$VERSION" ]; then
+            echo "❌ VERSION missing"
+            exit 1
+        fi
+
+        if [ -z "$AUTHOR" ]; then
+            echo "❌ AUTHOR missing"
+            exit 1
+        fi
+
+        if [ -z "$DESCRIPTION" ]; then
+            echo "❌ DESCRIPTION missing"
+            exit 1
+        fi
+    )
+
+    if [ $? -ne 0 ]; then
+        return 1
+    fi
+
+    echo "✔ $MODULE"
+    return 0
+}
 list_modules() {
 
     echo "=================================="
