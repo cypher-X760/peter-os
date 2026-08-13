@@ -23,8 +23,8 @@ v0.3 — Architecture & Reliability
 ----------------------------------
 
 ✔ Module Metadata
-□ Improved Module Discovery
-□ Module Validation
+✔ Improved Module Discovery
+✔ Module Validation
 □ Configuration System
 □ Core Tests
 □ Error Handling
