@@ -1,12 +1,13 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
 load_module() {
-    MODULE="$1"
-    MODULE_PATH="src/modules/$MODULE/module.sh"
+    local module="$1"
+    local module_path="src/modules/$module/module.sh"
 
-    if [ -f "$MODULE_PATH" ]; then
-        source "$MODULE_PATH" "${@:2}"
-    else
-        echo "Error: Module '$MODULE' not found."
+    if [ ! -f "$module_path" ]; then
+        echo "Error: Module '$module' not found." >&2
+        return 1
     fi
+
+    source "$module_path" "${@:2}"
 }

@@ -25,6 +25,12 @@ case "$1" in
         echo "=================================="
         echo
 
+        if [ ! -f data/aliases.conf ]; then
+            echo "No aliases defined yet."
+            echo "Use: alias add <shortcut> <command>"
+            exit 0
+        fi
+
         while IFS='=' read -r alias command
         do
             printf "%-10s -> %s\n" "$alias" "$command"
