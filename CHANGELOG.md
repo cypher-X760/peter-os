@@ -1,5 +1,20 @@
 # Peter OS Changelog
 
+## v0.5.0
+
+### Added
+- `doctor` checks configuration health (theme, username)
+
+### Changed
+- All modules render headers through the shared UI helpers, so the
+  active theme applies everywhere
+- Identity strings use the configured username instead of a
+  hardcoded name
+- Theme files use one consistent format
+
+### Fixed
+- The interactive prompt and banner now follow the active theme
+
 ## v0.4.0
 
 ### Added

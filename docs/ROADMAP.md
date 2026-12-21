@@ -36,3 +36,11 @@ v0.4 — Extensibility
 
 ✔ Plugin System
 ✔ Package Manager
+
+v0.5 — Identity & UI
+--------------------
+
+✔ Username from configuration
+✔ Themes applied across all modules
+✔ Consistent theme file format
+✔ Configuration health check in doctor

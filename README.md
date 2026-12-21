@@ -36,13 +36,13 @@ Peter OS is guided by a few core principles:
 
 Project Status
 
-Current Version: v0.4.0
+Current Version: v0.5.0
 
-Current Milestone: Extensibility
+Current Milestone: Identity & UI
 
-Peter OS is now in its extensibility phase: a plugin system and a
-package manager let new functionality be installed without touching
-the core tree, on top of the architecture and test suite from v0.3.
+Peter OS is now in its identity phase: the active theme applies to
+every module, the UI greets the configured user, and the doctor checks
+configuration health - on top of the extensibility work from v0.4.
 
 ---
 

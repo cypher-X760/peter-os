@@ -191,6 +191,9 @@ Both are plain text so they can be inspected and edited by hand.
 ## Conventions
 
 - All paths are relative to the project root; run Peter OS from there.
+- Output is rendered through `src/core/ui.sh` (`print_header`,
+  `print_success`, `print_error`, `print_warning`) so themes apply
+  everywhere.
 - Every feature has tests in `tests/` and is committed separately.
 - Errors are reported clearly and never fail silently.
 - Documentation is updated together with the code.
