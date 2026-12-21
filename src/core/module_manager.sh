@@ -108,9 +108,12 @@ list_modules() {
         CONF="$(module_dir "$module")/module.conf"
 
         if [ -f "$CONF" ]; then
-            . "$CONF"
-
-            printf "%-15s v%s\n" "$NAME" "$VERSION"
+            info=$(
+                unset NAME VERSION
+                . "$CONF"
+                printf "%-15s v%s" "$NAME" "$VERSION"
+            )
+            echo "$info"
         else
             printf "%-15s (No metadata)\n" "$module"
         fi

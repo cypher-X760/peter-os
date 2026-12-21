@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-CONFIG_FILE="data/settings.conf"
+CONFIG_FILE="${CONFIG_FILE:-data/settings.conf}"
 
 # Read a configuration value.
 # Usage: get_config KEY

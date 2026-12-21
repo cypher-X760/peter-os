@@ -22,13 +22,15 @@ list)
     nl -w1 -s". " data/tasks.txt
     ;;
 done)
-    if [ -z "$2" ]; then
-    log_warn "tasks done called without a task number"
+    case "$2" in
+        ''|*[!0-9]*)
+            log_warn "tasks done called without a valid task number"
 
-    echo "Usage:"
-    echo "  tasks done <number>"
-    exit 1
-fi
+            echo "Usage:"
+            echo "  tasks done <number>"
+            exit 1
+            ;;
+    esac
 
     TASK=$(sed -n "${2}p" data/tasks.txt)
 

@@ -8,7 +8,7 @@ dashboard_recommendations() {
     echo "=================================="
     echo
 
-    TASKS=$(wc -l < data/tasks.txt)
+    TASKS=$(tasks_count)
 
     if [ "$TASKS" -gt 5 ]; then
         echo "📚 You have many pending tasks."
@@ -31,7 +31,7 @@ if [ "$FREE" -lt 10 ]; then
 else
     echo "💾 Storage looks healthy."
 fi
-NOTES=$(wc -l < data/notes.txt)
+NOTES=$(notes_count)
 if [ "$NOTES" -eq 0 ]; then
     echo "📝 No notes saved yet."
 else

@@ -11,5 +11,6 @@ load_module() {
         return 1
     fi
 
-    source "$dir/module.sh" "${@:2}"
+    shift
+    source "$dir/module.sh" "$@"
 }

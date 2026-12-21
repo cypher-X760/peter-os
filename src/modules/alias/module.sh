@@ -23,7 +23,7 @@ case "$1" in
 
         print_header "Aliases"
 
-        if [ ! -f data/aliases.conf ]; then
+        if [ ! -s data/aliases.conf ]; then
             echo "No aliases defined yet."
             echo "Use: alias add <shortcut> <command>"
             exit 0

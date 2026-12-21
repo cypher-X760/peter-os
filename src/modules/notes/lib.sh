@@ -1,6 +1,13 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+notes_count() {
+    if [ -f data/notes.txt ]; then
+        wc -l < data/notes.txt
+    else
+        echo 0
+    fi
+}
+
 notes_summary() {
-    COUNT=$(wc -l < data/notes.txt)
-    echo "$COUNT saved"
+    echo "$(notes_count) saved"
 }

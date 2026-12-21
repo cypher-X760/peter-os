@@ -19,6 +19,11 @@ case "$1" in
 list)
     print_header "Peter OS Notes"
 
+    if [ ! -s data/notes.txt ]; then
+        echo "No notes saved yet."
+        exit 0
+    fi
+
     while IFS="|" read -r DATE NOTE
     do
         echo "[$DATE]"
@@ -34,6 +39,13 @@ search)
     fi
 
     print_header "Search Results"
+
+    if [ ! -s data/notes.txt ]; then
+        log_warn "No notes to search"
+        echo "No notes saved yet."
+        exit 0
+    fi
+
     if grep -qi "$2" data/notes.txt; then
 
     grep -i "$2" data/notes.txt | while IFS="|" read -r DATE NOTE
