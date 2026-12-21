@@ -1,5 +1,23 @@
 # Peter OS Changelog
 
+## v0.6.0
+
+### Added
+- Module tests for tasks, notes, settings, and alias
+- `study` module (list/add) and `storage` module
+- `docs/FUTURE.md` for ideas beyond the current milestone
+
+### Changed
+- Data-file helpers return safe defaults when files are missing
+- Storage estimates are computed from `df -k` so units never break
+- Module metadata is read in a subshell so it cannot leak into the
+  caller
+
+### Fixed
+- `tasks done` rejects non-numeric and missing task numbers
+- `notes list/search` handle a missing or empty notes file
+- `alias list` handles an empty aliases file
+
 ## v0.5.0
 
 ### Added

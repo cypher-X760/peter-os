@@ -44,3 +44,11 @@ v0.5 — Identity & UI
 ✔ Themes applied across all modules
 ✔ Consistent theme file format
 ✔ Configuration health check in doctor
+
+v0.6 — Stability
+----------------
+
+✔ Module test coverage
+✔ Hardened error handling
+✔ Real study and storage modules
+✔ Future ideas documented

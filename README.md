@@ -36,13 +36,13 @@ Peter OS is guided by a few core principles:
 
 Project Status
 
-Current Version: v0.5.0
+Current Version: v0.6.0
 
-Current Milestone: Identity & UI
+Current Milestone: Stability
 
-Peter OS is now in its identity phase: the active theme applies to
-every module, the UI greets the configured user, and the doctor checks
-configuration health - on top of the extensibility work from v0.4.
+Peter OS is now in its stability phase: module-level tests cover the
+main features, error handling is hardened, and the remaining
+placeholder modules are real - on top of the identity work from v0.5.
 
 ---
 
