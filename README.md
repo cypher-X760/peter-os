@@ -36,13 +36,13 @@ Peter OS is guided by a few core principles:
 
 Project Status
 
-Current Version: v0.6.0
+Current Version: v1.0.0
 
-Current Milestone: Stability
+Current Milestone: Genesis
 
-Peter OS is now in its stability phase: module-level tests cover the
-main features, error handling is hardened, and the remaining
-placeholder modules are real - on top of the identity work from v0.5.
+Peter OS 1.0 is released: every module is implemented and smoke
+tested, the interactive shell is hardened, and the test suite covers
+core services, plugins, packages, modules, and the shell itself.
 
 ---
 

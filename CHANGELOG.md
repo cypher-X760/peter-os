@@ -1,5 +1,24 @@
 # Peter OS Changelog
 
+## v1.0.0
+
+First stable release.
+
+### Added
+- Interactive shell tests, including EOF handling
+- File and path assertions in the test helpers
+- ShellCheck static analysis pass
+
+### Changed
+- Interactive shell rewritten for clarity
+- Battery temperature no longer prints a trailing comma
+- Alias usage lists the add command
+- Test data files are asserted through dedicated helpers
+
+### Fixed
+- `history last`, `history search`, and `history clear` were never
+  reachable because the shell never assigned the arguments
+
 ## v0.6.0
 
 ### Added

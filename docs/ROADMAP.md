@@ -52,3 +52,10 @@ v0.6 — Stability
 ✔ Hardened error handling
 ✔ Real study and storage modules
 ✔ Future ideas documented
+
+v1.0 — Genesis
+--------------
+
+✔ Interactive shell hardened
+✔ Static analysis clean (shellcheck)
+✔ Full module smoke test

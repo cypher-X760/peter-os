@@ -2,7 +2,7 @@ Peter OS Engineering Constitution
 
 Project: Peter OS
 Repository: "peter-os"
-Current Version: v0.6.0
+Current Version: v1.0.0
 Status: Active Development
 
 ---
