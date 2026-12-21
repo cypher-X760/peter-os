@@ -15,7 +15,7 @@ assert_eq $'\033[1;36m' "$HEADER" "default theme sets HEADER"
 printf 'THEME=cyber\n' > "$TMP_CONFIG"
 load_theme
 assert_eq "cyber" "$THEME" "loads the cyber theme"
-assert_eq '\033[1;35m' "$HEADER" "cyber theme sets HEADER"
+assert_eq $'\033[1;35m' "$HEADER" "cyber theme sets HEADER"
 
 printf 'THEME=nope\n' > "$TMP_CONFIG"
 WARN_FILE=$(mktemp)
