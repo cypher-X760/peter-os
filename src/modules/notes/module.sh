@@ -1,4 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
+. src/core/ui.sh
 . src/core/logger.sh
 case "$1" in
 
@@ -16,10 +17,7 @@ case "$1" in
         echo "Note saved."
         ;;
 list)
-    echo "=================================="
-    echo "        Peter OS Notes"
-    echo "=================================="
-    echo
+    print_header "Peter OS Notes"
 
     while IFS="|" read -r DATE NOTE
     do
@@ -35,9 +33,7 @@ search)
         exit 1
     fi
 
-    echo "=================================="
-    echo "      Search Results"
-    echo "=================================="
+    print_header "Search Results"
     if grep -qi "$2" data/notes.txt; then
 
     grep -i "$2" data/notes.txt | while IFS="|" read -r DATE NOTE

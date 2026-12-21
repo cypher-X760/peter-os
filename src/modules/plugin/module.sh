@@ -1,12 +1,11 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+. src/core/ui.sh
+
 . src/core/plugin.sh
 
 show_usage() {
-    echo "=================================="
-    echo "      Peter OS Plugins"
-    echo "=================================="
-    echo
+    print_header "Peter OS Plugins"
     echo "Plugin directory: $PLUGIN_DIR"
     echo
     echo "Usage:"
@@ -28,10 +27,7 @@ list_plugins() {
         return 0
     fi
 
-    echo "=================================="
-    echo "      Installed Plugins"
-    echo "=================================="
-    echo
+    print_header "Installed Plugins"
 
     for dir in "$PLUGIN_DIR"/*
     do

@@ -1,5 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+. src/core/ui.sh
+
 case "$1" in
     add)
 
@@ -19,11 +21,7 @@ case "$1" in
 
     list)
 
-        echo
-        echo "=================================="
-        echo "Aliases"
-        echo "=================================="
-        echo
+        print_header "Aliases"
 
         if [ ! -f data/aliases.conf ]; then
             echo "No aliases defined yet."

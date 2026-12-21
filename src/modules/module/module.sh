@@ -1,6 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
 . src/core/module_manager.sh
+. src/core/ui.sh
 
 case "$1" in
 
@@ -21,11 +22,9 @@ list)
 
     *)
 
-        echo "Peter OS Module Manager"
-        echo
+        print_header "Peter OS Module Manager"
         echo "Available commands:"
+        echo "  module list"
         echo "  module info <module>"
-echo "  module list"
-echo "  module info <module>"
         ;;
 esac

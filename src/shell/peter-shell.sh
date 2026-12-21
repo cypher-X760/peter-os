@@ -15,7 +15,7 @@ echo
 
 while true
 do
-    printf "PeterOS> "
+    printf "${PROMPT_COLOR}PeterOS>${RESET} "
 
     read -ra INPUT
 command="${INPUT[0]}"

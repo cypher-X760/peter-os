@@ -11,7 +11,7 @@ print_header "Dashboard"
 
 echo
 
-echo "Welcome, Peter!"
+echo "Welcome, $(current_user)!"
 echo
 
 echo "Date : $(date '+%d %b %Y')"

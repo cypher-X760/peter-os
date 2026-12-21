@@ -1,12 +1,11 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+. src/core/ui.sh
+
 . src/modules/settings/lib.sh
 
 show_settings() {
-    echo "=================================="
-    echo "      Peter OS Settings"
-    echo "=================================="
-    echo
+    print_header "Peter OS Settings"
     echo "Username : $(get_setting USERNAME)"
     echo "Theme    : $(get_setting THEME)"
     echo

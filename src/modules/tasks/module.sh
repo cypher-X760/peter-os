@@ -1,4 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
+. src/core/ui.sh
 . src/core/logger.sh
 case "$1" in
     add)
@@ -16,10 +17,7 @@ log_info "Task added: $2"
 echo "Task added successfully."
     ;;
 list)
-    echo "=================================="
-    echo "         Peter OS Tasks"
-    echo "=================================="
-    echo
+    print_header "Peter OS Tasks"
 
     nl -w1 -s". " data/tasks.txt
     ;;

@@ -1,5 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+. src/core/ui.sh
+
 . src/core/package.sh
 
 case "$1" in
@@ -13,10 +15,7 @@ case "$1" in
         package_remove "$2"
         ;;
     *)
-        echo "=================================="
-        echo "    Peter OS Package Manager"
-        echo "=================================="
-        echo
+        print_header "Peter OS Package Manager"
         echo "Usage:"
         echo "  peter pkg list"
         echo "  peter pkg install <path>"
