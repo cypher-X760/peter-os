@@ -28,8 +28,7 @@ EOF
 out=$(package_install "$SRC")
 assert_exit_code 0 $? "installs a plugin directory"
 assert_contains "$out" "✅" "install reports success"
-[ -f "$PLUGIN_DIR/greet/module.sh" ]
-assert_exit_code 0 $? "plugin files are copied"
+assert_file_exists "$PLUGIN_DIR/greet/module.sh" "plugin files are copied"
 assert_contains "$(discover_plugins)" "greet" "installed plugin is discovered"
 
 # --- duplicate install ----------------------------------------------
@@ -45,8 +44,7 @@ assert_contains "$out" "v2.0" "list shows the version"
 # --- remove -----------------------------------------------------------
 out=$(package_remove greet)
 assert_exit_code 0 $? "removes an installed plugin"
-[ ! -d "$PLUGIN_DIR/greet" ]
-assert_exit_code 0 $? "remove deletes the plugin"
+assert_path_missing "$PLUGIN_DIR/greet" "remove deletes the plugin"
 
 out=$(package_remove greet)
 assert_exit_code 1 $? "removing a missing plugin fails"
@@ -73,7 +71,6 @@ cp "$SRC/module.sh" "$SRC/module.conf" "$TMP/pack/greet-tar/"
 ( cd "$TMP/pack" && tar -czf "$TMP/greet.tar.gz" greet-tar )
 out=$(package_install "$TMP/greet.tar.gz")
 assert_exit_code 0 $? "installs from a tar.gz archive"
-[ -f "$PLUGIN_DIR/greet-tar/module.sh" ]
-assert_exit_code 0 $? "archive contents are installed"
+assert_file_exists "$PLUGIN_DIR/greet-tar/module.sh" "archive contents are installed"
 
 rm -rf "$TMP"

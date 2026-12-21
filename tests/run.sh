@@ -1,4 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
+# shellcheck disable=SC1090
 
 # Peter OS test runner.
 # Usage: bash tests/run.sh

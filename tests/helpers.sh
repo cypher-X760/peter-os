@@ -79,3 +79,35 @@ restore_file() {
     cp "$backup" "$file"
     rm -f "$backup"
 }
+
+assert_file_exists() {
+    local file="$1"
+    local message="${2:-file exists: $file}"
+
+    TESTS_RUN=$((TESTS_RUN + 1))
+
+    if [ -f "$file" ]; then
+        TESTS_PASSED=$((TESTS_PASSED + 1))
+        echo "  ✔ $message"
+    else
+        TESTS_FAILED=$((TESTS_FAILED + 1))
+        echo "  ✘ $message"
+        echo "      missing: [$file]"
+    fi
+}
+
+assert_path_missing() {
+    local path="$1"
+    local message="${2:-path is gone: $path}"
+
+    TESTS_RUN=$((TESTS_RUN + 1))
+
+    if [ ! -e "$path" ]; then
+        TESTS_PASSED=$((TESTS_PASSED + 1))
+        echo "  ✔ $message"
+    else
+        TESTS_FAILED=$((TESTS_FAILED + 1))
+        echo "  ✘ $message"
+        echo "      still exists: [$path]"
+    fi
+}
