@@ -1,5 +1,13 @@
 # Peter OS Changelog
 
+## Unreleased
+
+### Added
+- Plugin system: plugins live in `data/plugins` and extend Peter OS
+  without modifying the core tree
+- `peter plugin` module (list, info, enable, disable)
+
+
 ## v0.3.0
 
 ### Added

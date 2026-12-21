@@ -34,5 +34,5 @@ v0.3 — Architecture & Reliability
 v0.4 — Extensibility
 --------------------
 
-□ Plugin System
+✔ Plugin System
 □ Package Manager

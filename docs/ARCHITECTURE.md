@@ -87,6 +87,7 @@ or print an error with suggestions.
 | Discovery        | `src/core/discovery.sh`       | Module enumeration |
 | Module Manager   | `src/core/module_manager.sh`  | Metadata and validation |
 | Configuration    | `src/core/config.sh`          | Read/write settings |
+| Plugin           | `src/core/plugin.sh`          | External module loading |
 | Theme            | `src/core/theme.sh`           | Load colour themes |
 | UI               | `src/core/ui.sh`              | Banner and coloured output |
 | Logger           | `src/core/logger.sh`          | Central logging |
@@ -110,6 +111,30 @@ A module lives in `src/modules/<name>/` and consists of:
 
 Modules are discovered automatically and validated by the module
 manager. A module must have exactly one primary responsibility.
+
+---
+
+## Plugins
+
+Plugins extend Peter OS without touching the core tree. They live in
+`data/plugins/<name>/` and follow the same contract as modules:
+
+- `module.sh`  — entry point
+- `module.conf`— metadata
+
+Commands are resolved through `module_dir`, which checks core modules
+first and enabled plugins second, so a plugin can never shadow a core
+module. A plugin is enabled unless a `.disabled` marker file exists in
+its directory.
+
+Plugins are managed with:
+
+```bash
+peter plugin list
+peter plugin info <name>
+peter plugin enable <name>
+peter plugin disable <name>
+```
 
 ---
 
