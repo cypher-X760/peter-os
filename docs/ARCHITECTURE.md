@@ -88,6 +88,7 @@ or print an error with suggestions.
 | Module Manager   | `src/core/module_manager.sh`  | Metadata and validation |
 | Configuration    | `src/core/config.sh`          | Read/write settings |
 | Plugin           | `src/core/plugin.sh`          | External module loading |
+| Package          | `src/core/package.sh`         | Install/remove plugin packages |
 | Theme            | `src/core/theme.sh`           | Load colour themes |
 | UI               | `src/core/ui.sh`              | Banner and coloured output |
 | Logger           | `src/core/logger.sh`          | Central logging |
@@ -134,6 +135,14 @@ peter plugin list
 peter plugin info <name>
 peter plugin enable <name>
 peter plugin disable <name>
+```
+
+Packages are installed from a plugin directory or a `.tar.gz` archive:
+
+```bash
+peter pkg list
+peter pkg install <path>
+peter pkg remove <name>
 ```
 
 ---

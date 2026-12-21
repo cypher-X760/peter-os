@@ -1,11 +1,14 @@
 # Peter OS Changelog
 
-## Unreleased
+## v0.4.0
 
 ### Added
 - Plugin system: plugins live in `data/plugins` and extend Peter OS
   without modifying the core tree
 - `peter plugin` module (list, info, enable, disable)
+- Package manager: install plugins from a directory or a `.tar.gz`
+  archive and remove them again
+- `peter pkg` module (list, install, remove)
 
 
 ## v0.3.0

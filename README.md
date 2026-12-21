@@ -36,13 +36,13 @@ Peter OS is guided by a few core principles:
 
 Project Status
 
-Current Version: v0.3.0
+Current Version: v0.4.0
 
-Current Milestone: Architecture & Reliability
+Current Milestone: Extensibility
 
-Peter OS is now in its architecture and reliability phase: a unified
-configuration system, a core test suite, hardened error handling, and
-complete engineering documentation.
+Peter OS is now in its extensibility phase: a plugin system and a
+package manager let new functionality be installed without touching
+the core tree, on top of the architecture and test suite from v0.3.
 
 ---
 

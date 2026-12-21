@@ -35,4 +35,4 @@ v0.4 — Extensibility
 --------------------
 
 ✔ Plugin System
-□ Package Manager
+✔ Package Manager
