@@ -1,7 +1,13 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-get_setting() {
-    KEY="$1"
+. src/core/config.sh
 
-    grep "^$KEY=" data/settings.conf | cut -d'=' -f2
+# Backwards-compatible setting helpers used by other modules.
+
+get_setting() {
+    get_config "$1"
+}
+
+set_setting() {
+    set_config "$1" "$2"
 }

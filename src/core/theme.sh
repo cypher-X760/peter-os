@@ -1,14 +1,25 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-THEME_FILE="data/theme.conf"
+. src/core/config.sh
 
+# Load the active theme.
+# Falls back to the default theme when the configured one is missing.
 load_theme() {
+    local theme_file
 
-    if [ ! -f "$THEME_FILE" ]; then
-        echo "default" > "$THEME_FILE"
+    THEME=$(get_config THEME)
+
+    if [ -z "$THEME" ]; then
+        THEME="default"
+        set_config THEME "$THEME" >/dev/null
     fi
 
-    THEME=$(cat "$THEME_FILE")
+    theme_file="src/themes/$THEME.theme"
 
-    source "src/themes/$THEME.theme"
+    if [ ! -f "$theme_file" ]; then
+        echo "⚠️  Unknown theme '$THEME', falling back to default."
+        theme_file="src/themes/default.theme"
+    fi
+
+    source "$theme_file"
 }
