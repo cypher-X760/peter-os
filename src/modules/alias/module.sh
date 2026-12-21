@@ -42,6 +42,7 @@ case "$1" in
         echo
         echo "Usage:"
         echo "  alias list"
+        echo "  alias add <shortcut> <command>"
         ;;
 
 esac

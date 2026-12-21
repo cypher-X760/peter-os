@@ -91,7 +91,7 @@ package_install() {
     fi
 
     mkdir -p "$PLUGIN_DIR"
-    cp -r "$src" "$PLUGIN_DIR/$name"
+    cp -R "$src" "$PLUGIN_DIR/$name"
     [ -n "$tmp" ] && rm -rf "$tmp"
 
     echo "✅ Installed plugin: $name"

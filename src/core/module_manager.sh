@@ -1,4 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
+# shellcheck disable=SC1090
 
 . src/core/discovery.sh
 . src/core/plugin.sh
@@ -36,7 +37,6 @@ show_module_info() {
 validate_module_dir() {
 
     local dir="$1"
-    local name version author description
 
     if [ ! -d "$dir" ]; then
         echo "❌ Module directory missing"

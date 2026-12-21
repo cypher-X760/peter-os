@@ -24,7 +24,7 @@ show_history() {
 }
 clear_history() {
 
-    > "$HISTORY_FILE"
+    : > "$HISTORY_FILE"
 
     echo
     echo "History cleared."
