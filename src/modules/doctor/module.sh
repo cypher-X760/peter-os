@@ -1,10 +1,9 @@
 #!/data/data/com.termux/files/usr/bin/bash
+. src/core/ui.sh
 HEALTH=0
 . src/core/discovery.sh
-echo "=================================="
-echo "      Peter OS Doctor"
-echo "=================================="
-echo
+. src/core/config.sh
+print_header "Peter OS Doctor"
 
 echo "Checking Peter OS..."
 
@@ -63,6 +62,23 @@ if [ -f src/core/parser.sh ]; then
     echo "✅ Parser"
 else
     echo "❌ Parser"
+    HEALTH=$((HEALTH + 1))
+fi
+echo
+echo "Configuration"
+echo "-------------"
+THEME=$(get_config THEME)
+if [ -n "$THEME" ] && [ -f "src/themes/$THEME.theme" ]; then
+    echo "✅ Theme    : $THEME"
+else
+    echo "❌ Theme    : ${THEME:-unset}"
+    HEALTH=$((HEALTH + 1))
+fi
+USERNAME=$(get_config USERNAME)
+if [ -n "$USERNAME" ]; then
+    echo "✅ Username : $USERNAME"
+else
+    echo "❌ Username not configured"
     HEALTH=$((HEALTH + 1))
 fi
 
