@@ -6,18 +6,23 @@
 
 modules=$(discover_modules)
 
-for expected in settings tasks notes dashboard
+for expected in settings tasks notes dashboard plugin
 do
     assert_contains "$modules" "$expected" "discovers $expected"
 done
 
-all_have_module_sh=1
+all_resolvable=1
 for module in $modules
 do
-    [ -f "src/modules/$module/module.sh" ] || all_have_module_sh=0
+    module_dir "$module" >/dev/null || all_resolvable=0
 done
-assert_eq 1 "$all_have_module_sh" "every discovered module has module.sh"
+assert_eq 1 "$all_resolvable" "every discovered module resolves to a directory"
 
-expected_count=$(find src/modules -mindepth 1 -maxdepth 1 -type d | wc -l)
-actual_count=$(echo "$modules" | wc -l)
-assert_eq "$expected_count" "$actual_count" "discovers every module directory"
+duplicates=$(echo "$modules" | sort | uniq -d)
+assert_eq "" "$duplicates" "no duplicate modules"
+
+for dir in src/modules/*
+do
+    [ -d "$dir" ] || continue
+    assert_contains "$modules" "$(basename "$dir")" "core module $(basename "$dir") is discovered"
+done
