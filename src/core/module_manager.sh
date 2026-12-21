@@ -30,21 +30,25 @@ show_module_info() {
     echo "Author      : $AUTHOR"
     echo "Description : $DESCRIPTION"
 }
-validate_module() {
 
-    MODULE="$1"
+# Validate a module directory (core module or plugin source).
+# Prints only errors; returns 0 when the directory is a valid module.
+validate_module_dir() {
 
-    if ! DIR=$(module_dir "$MODULE"); then
+    local dir="$1"
+    local name version author description
+
+    if [ ! -d "$dir" ]; then
         echo "❌ Module directory missing"
         return 1
     fi
 
-    if [ ! -f "$DIR/module.sh" ]; then
+    if [ ! -f "$dir/module.sh" ]; then
         echo "❌ module.sh missing"
         return 1
     fi
 
-    if [ ! -f "$DIR/module.conf" ]; then
+    if [ ! -f "$dir/module.conf" ]; then
         echo "❌ module.conf missing"
         return 1
     fi
@@ -52,7 +56,7 @@ validate_module() {
     (
         unset NAME VERSION AUTHOR DESCRIPTION
 
-        . "$DIR/module.conf"
+        . "$dir/module.conf"
 
         if [ -z "$NAME" ]; then
             echo "❌ NAME missing"
@@ -75,9 +79,19 @@ validate_module() {
         fi
     )
 
-    if [ $? -ne 0 ]; then
+    return $?
+}
+
+validate_module() {
+
+    MODULE="$1"
+
+    if ! DIR=$(module_dir "$MODULE"); then
+        echo "❌ Module directory missing"
         return 1
     fi
+
+    validate_module_dir "$DIR" || return 1
 
     echo "✔ $MODULE"
     return 0
