@@ -36,11 +36,13 @@ Peter OS is guided by a few core principles:
 
 Project Status
 
-Current Version: v0.0.0
+Current Version: v0.3.0
 
-Current Milestone: Foundation
+Current Milestone: Architecture & Reliability
 
-Peter OS is currently in its engineering preparation phase. The focus is on establishing a strong foundation before writing functional modules.
+Peter OS is now in its architecture and reliability phase: a unified
+configuration system, a core test suite, hardened error handling, and
+complete engineering documentation.
 
 ---
 

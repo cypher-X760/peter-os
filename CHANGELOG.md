@@ -1,5 +1,30 @@
 # Peter OS Changelog
 
+## v0.3.0
+
+### Added
+- Configuration system (`src/core/config.sh`) with a `get_config` /
+  `set_config` API shared by themes and modules
+- Settings module commands: `settings get`, `settings set`,
+  `settings theme`
+- Core test suite (`tests/`) with a zero-dependency Bash runner
+
+### Changed
+- Theme selection now reads from `data/settings.conf` instead of a
+  separate `data/theme.conf`
+- README and ENGINEERING status updated to the current version
+
+### Fixed
+- Unknown themes fall back to the default theme instead of failing
+- `get_config` reports a missing key with a non-zero exit code
+- `set_config` escapes special characters and creates a missing file
+- Module loader returns an error code for unknown modules
+- Alias listing handles a missing aliases file gracefully
+
+### Internal
+- Removed empty placeholder files from the repository root
+- Added `docs/ARCHITECTURE.md`
+
 ## v0.2.0
 
 ### Added
