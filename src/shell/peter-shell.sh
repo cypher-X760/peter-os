@@ -17,88 +17,68 @@ while true
 do
     printf "${PROMPT_COLOR}PeterOS>${RESET} "
 
-    read -ra INPUT
-command="${INPUT[0]}"
-FULL_COMMAND="${INPUT[*]}"
+    if ! read -ra INPUT; then
+        break
+    fi
 
-add_history "$FULL_COMMAND"
-    case "$command" in
-clear)
+    cmd="${INPUT[0]}"
+    arguments="${INPUT[*]:1}"
+    FULL_COMMAND="${INPUT[*]}"
 
-    show_banner
-    echo "Type 'help' for commands."
-    echo "Type 'exit' to quit."
-    echo
-    ;;
+    add_history "$FULL_COMMAND"
 
+    case "$cmd" in
         exit)
             echo
             echo "Leaving Peter OS..."
             break
             ;;
-version)
-
-    echo
-    echo "Peter OS Version $(cat VERSION)"
-    ;;
-about)
-
-    echo
-    echo "=================================="
-    echo "About Peter OS"
-    echo "=================================="
-    echo
-    echo "Developer : Peter Mbui"
-    echo "Language  : Bash"
-    echo "Platform  : Linux / Termux"
-    echo "Purpose   : Personal Operating Environment"
-    ;;
-clear|cls)
-
-    show_banner
-    echo "Type 'help' for commands."
-    echo "Type 'exit' to quit."
-    echo
-    ;;
-history)
-
-    case "$arguments" in
-
-        "")
-
-            show_history
-            ;;
-
-        clear)
-
-            clear_history
-            ;;
-
-        last)
-
-            last_command
-            ;;
-
-        search)
-
+        version)
             echo
-            echo "Usage:"
-            echo "history search <text>"
+            echo "Peter OS Version $(cat VERSION)"
             ;;
-
-        search*)
-
-            TEXT=${arguments#search }
-
-            search_history "$TEXT"
+        about)
+            echo
+            echo "=================================="
+            echo "About Peter OS"
+            echo "=================================="
+            echo
+            echo "Developer : Peter Mbui"
+            echo "Language  : Bash"
+            echo "Platform  : Linux / Termux"
+            echo "Purpose   : Personal Operating Environment"
             ;;
-
-        *)
-
-            echo "Unknown history command."
+        clear|cls)
+            show_banner
+            echo "Type 'help' for commands."
+            echo "Type 'exit' to quit."
+            echo
             ;;
-    esac
-    ;;
+        history)
+            case "$arguments" in
+                "")
+                    show_history
+                    ;;
+                clear)
+                    clear_history
+                    ;;
+                last)
+                    last_command
+                    ;;
+                search)
+                    echo
+                    echo "Usage:"
+                    echo "history search <text>"
+                    ;;
+                search*)
+                    TEXT=${arguments#search }
+                    search_history "$TEXT"
+                    ;;
+                *)
+                    echo "Unknown history command."
+                    ;;
+            esac
+            ;;
         *)
             kernel_execute "${INPUT[@]}"
             ;;
