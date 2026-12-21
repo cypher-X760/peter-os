@@ -1,5 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+. src/core/plugin.sh
+
 has_command() {
 
     local cmd="$1"
@@ -14,6 +16,6 @@ has_command() {
             ;;
     esac
 
-    # Peter OS modules
-    [ -d "src/modules/$cmd" ]
+    # Peter OS modules and plugins
+    module_exists "$cmd"
 }

@@ -1,11 +1,18 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
 . src/core/discovery.sh
+. src/core/plugin.sh
 
 show_module_info() {
 
     MODULE="$1"
-    FILE="src/modules/$MODULE/module.conf"
+
+    if ! DIR=$(module_dir "$MODULE"); then
+        echo "Module not found."
+        return 1
+    fi
+
+    FILE="$DIR/module.conf"
 
     if [ ! -f "$FILE" ]; then
         echo "Module not found."
@@ -26,9 +33,8 @@ show_module_info() {
 validate_module() {
 
     MODULE="$1"
-    DIR="src/modules/$MODULE"
 
-    if [ ! -d "$DIR" ]; then
+    if ! DIR=$(module_dir "$MODULE"); then
         echo "❌ Module directory missing"
         return 1
     fi
@@ -85,7 +91,7 @@ list_modules() {
 
     for module in $(discover_modules)
     do
-        CONF="src/modules/$module/module.conf"
+        CONF="$(module_dir "$module")/module.conf"
 
         if [ -f "$CONF" ]; then
             . "$CONF"

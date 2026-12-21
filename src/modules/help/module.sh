@@ -15,6 +15,7 @@ show_help() {
   echo "  tasks        - Manage to-do items and task lists"
   echo "  notes        - Quick note-taking and note management"
   echo "  settings     - Configure Peter OS preferences and themes"
+  echo "  plugin       - Manage plugins"
   echo ""
   echo "Examples:"
   echo "  peter dashboard"
