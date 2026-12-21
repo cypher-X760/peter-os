@@ -1,0 +1,15 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+# Peter OS boot entry point.
+# No arguments: boot the interactive shell.
+# With arguments: run a single module command.
+
+ROOT=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd) || exit 1
+
+cd "$ROOT" || exit 1
+
+if [ "$#" -gt 0 ]; then
+    exec ./src/launcher/peter "$@"
+fi
+
+exec bash src/shell/peter-shell.sh

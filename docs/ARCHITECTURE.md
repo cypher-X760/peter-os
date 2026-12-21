@@ -11,6 +11,8 @@ modules.
 
 ```text
 peter-os/
+├── scripts/
+│   └── peter-os            # Boot entry point
 ├── src/
 │   ├── launcher/peter      # Entry point (command mode)
 │   ├── shell/peter-shell.sh# Interactive shell
@@ -50,6 +52,14 @@ peter-os/
 │  (dashboard, tasks, notes…)   │
 └──────────────────────────────┘
 ```
+
+### Boot Command
+
+`scripts/peter-os` is the entry point from a terminal. With no
+arguments it boots the interactive shell; with arguments it runs a
+single module command. It resolves the project root from its own
+location, so it works from any directory (symlink it into
+`$PREFIX/bin` to use it as `peter-os`).
 
 ### Launcher
 

@@ -1,5 +1,11 @@
 # Peter OS Changelog
 
+## Unreleased
+
+### Added
+- `peter-os` boot command: boots the interactive shell from any
+  directory, or runs a single module command
+
 ## v1.0.0
 
 First stable release.
