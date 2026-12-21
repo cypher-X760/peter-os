@@ -58,3 +58,24 @@ assert_exit_code() {
 
     assert_eq "$expected" "$actual" "$message"
 }
+
+# Save a file to a temp copy and print the copy's path.
+backup_file() {
+    local file="$1"
+    local backup
+
+    backup=$(mktemp)
+    if [ -f "$file" ]; then
+        cp "$file" "$backup"
+    fi
+    echo "$backup"
+}
+
+# Put a backup copy back in place and delete it.
+restore_file() {
+    local backup="$1"
+    local file="$2"
+
+    cp "$backup" "$file"
+    rm -f "$backup"
+}

@@ -50,10 +50,17 @@ out=$(load_module hello)
 assert_exit_code 0 $? "loader runs the plugin"
 assert_contains "$out" "Hello from hello" "plugin output is correct"
 
+# A bare module call must not inherit the module name as $1.
+mkdir -p "$PLUGIN_DIR/args"
+printf 'echo "[$1]"\n' > "$PLUGIN_DIR/args/module.sh"
+cp "$PLUGIN_DIR/hello/module.conf" "$PLUGIN_DIR/args/module.conf"
+out=$(load_module args)
+assert_eq "[]" "$out" "a module runs without inherited arguments"
+
 disable_plugin hello >/dev/null
 plugin_enabled hello
 assert_exit_code 1 $? "disabled plugin is not enabled"
-assert_eq "" "$(discover_plugins)" "disabled plugin is not discovered"
+assert_eq 0 "$(discover_plugins | grep -c "^hello$")" "disabled plugin is not discovered"
 
 has_command hello
 assert_exit_code 1 $? "parser rejects disabled plugins"
