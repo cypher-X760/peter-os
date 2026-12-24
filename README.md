@@ -1,7 +1,37 @@
 Peter OS
 
 A modular command-line operating environment for Termux.
+## Requirements
 
+- Termux on Android
+- Git and Bash
+- For the battery module: the Termux:API app and `pkg install termux-api`
+  (install the app from the same source as Termux, such as F-Droid)
+
+## Install
+
+```bash
+pkg install git
+git clone https://github.com/cypher-X760/peter-os.git
+cd peter-os
+```
+
+## Usage
+
+```bash
+./scripts/peter-os                        # interactive shell
+./scripts/peter-os tasks add "Read ch. 5" # run a single command
+./scripts/peter-os doctor                 # health check
+```
+
+On a new install, `doctor` may report missing data files and
+no username. The data files are created as you use each module.
+
+## Tests
+
+```bash
+bash tests/run.sh
+```
 ---
 
 Vision
