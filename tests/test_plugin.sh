@@ -37,6 +37,19 @@ assert_eq "src/modules/settings" "$(module_dir settings)" "core modules resolve 
 has_command hello
 assert_exit_code 0 $? "parser accepts plugin commands"
 
+# A path-like command must not escape src/modules through the core lookup.
+mkdir -p src/peter-os-test-outside
+printf '#!/bin/sh\n' > src/peter-os-test-outside/module.sh
+module_dir ../peter-os-test-outside >/dev/null
+assert_exit_code 1 $? "module lookup rejects traversal before checking core modules"
+rm -rf src/peter-os-test-outside
+
+# Symlinked plugin directories must not be treated as installed plugins.
+ln -s "$PLUGIN_DIR/hello" "$PLUGIN_DIR/linked"
+plugin_exists linked
+assert_exit_code 1 $? "plugin lookup rejects symlinked plugin directories"
+assert_eq 0 "$(discover_plugins | grep -c '^linked$')" "discovery ignores symlinked plugins"
+
 out=$(load_module hello)
 assert_exit_code 0 $? "loader runs the plugin"
 assert_contains "$out" "Hello from hello" "plugin output is correct"

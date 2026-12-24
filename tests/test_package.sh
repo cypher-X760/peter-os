@@ -75,4 +75,12 @@ out=$(package_install "$TMP/linked.tar.gz")
 assert_exit_code 1 $? "archive containing a symlink is rejected"
 assert_path_missing "$PLUGIN_DIR/linked" "rejected archive is not installed"
 
+mkdir -p "$TMP/pack/safe"
+cp "$SRC/module.sh" "$SRC/module.conf" "$TMP/pack/safe/"
+( cd "$TMP/pack" && tar -czf "$TMP/traversal.tar.gz" --transform='s|safe|../escaped|' safe )
+out=$(package_install "$TMP/traversal.tar.gz")
+assert_exit_code 1 $? "archive containing a parent path is rejected"
+assert_path_missing "$PLUGIN_DIR/escaped" "traversal archive is not installed"
+assert_file_exists "$OUTSIDE/sentinel" "archive traversal cannot alter outside files"
+
 rm -rf "$TMP"

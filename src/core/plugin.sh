@@ -3,7 +3,7 @@
 PLUGIN_DIR="${PLUGIN_DIR:-data/plugins}"
 PLUGIN_DISABLED_MARKER=".disabled"
 
-# Plugin names are single path components, never arbitrary paths.
+# Names are single path components, never arbitrary paths.
 plugin_name_valid() {
     local name="$1"
     [[ "$name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]]
@@ -18,7 +18,7 @@ plugin_path() {
 plugin_exists() {
     local name="$1"
     plugin_name_valid "$name" || return 1
-    [ -f "$PLUGIN_DIR/$name/module.sh" ]
+    [ ! -L "$PLUGIN_DIR/$name" ] && [ -f "$PLUGIN_DIR/$name/module.sh" ]
 }
 
 plugin_enabled() {
@@ -31,7 +31,7 @@ discover_plugins() {
     local dir name
     for dir in "$PLUGIN_DIR"/*
     do
-        [ -d "$dir" ] || continue
+        [ -d "$dir" ] && [ ! -L "$dir" ] || continue
         name=$(basename "$dir")
         plugin_enabled "$name" && echo "$name"
     done
@@ -57,8 +57,11 @@ disable_plugin() {
 
 module_dir() {
     local name="$1"
-    [ -n "$name" ] || return 1
-    if [ -d "src/modules/$name" ]; then
+    # Validate before checking core modules too; otherwise ../ can escape
+    # src/modules even when plugin lookup itself is protected.
+    plugin_name_valid "$name" || return 1
+
+    if [ -d "src/modules/$name" ] && [ ! -L "src/modules/$name" ]; then
         echo "src/modules/$name"
         return 0
     fi
