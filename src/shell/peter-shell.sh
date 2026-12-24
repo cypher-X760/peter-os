@@ -3,10 +3,10 @@
 . src/core/history.sh
 . src/core/suggestions.sh
 . src/core/kernel.sh
+. src/core/input.sh
 . src/core/theme.sh
 
 load_theme
-
 show_banner
 
 echo "Type 'help' for commands."
@@ -16,15 +16,18 @@ echo
 while true
 do
     printf "${PROMPT_COLOR}PeterOS>${RESET} "
+    if ! IFS= read -r LINE; then break; fi
 
-    if ! read -ra INPUT; then
-        break
+    if ! parse_input "$LINE"; then
+        echo "❌ Unmatched quote. Command not executed."
+        echo
+        continue
     fi
+    [ "${#INPUT[@]}" -gt 0 ] || continue
 
     cmd="${INPUT[0]}"
-    arguments="${INPUT[*]:1}"
-    FULL_COMMAND="${INPUT[*]}"
-
+    FULL_COMMAND=$(printf '%s ' "${INPUT[@]}")
+    FULL_COMMAND="${FULL_COMMAND% }"
     add_history "$FULL_COMMAND"
 
     case "$cmd" in
@@ -55,34 +58,28 @@ do
             echo
             ;;
         history)
-            case "$arguments" in
+            case "${INPUT[1]:-}" in
                 "")
-                    show_history
+                    [ "${#INPUT[@]}" -eq 1 ] && show_history || echo "Unknown history command."
                     ;;
                 clear)
-                    clear_history
+                    [ "${#INPUT[@]}" -eq 2 ] && clear_history || echo "Usage: history clear"
                     ;;
                 last)
-                    last_command
+                    [ "${#INPUT[@]}" -eq 2 ] && last_command || echo "Usage: history last"
                     ;;
                 search)
-                    echo
-                    echo "Usage:"
-                    echo "history search <text>"
+                    if [ "${#INPUT[@]}" -lt 3 ]; then
+                        echo "Usage: history search <text>"
+                    else
+                        TEXT="${INPUT[*]:2}"
+                        search_history "$TEXT"
+                    fi
                     ;;
-                search*)
-                    TEXT=${arguments#search }
-                    search_history "$TEXT"
-                    ;;
-                *)
-                    echo "Unknown history command."
-                    ;;
+                *) echo "Unknown history command." ;;
             esac
             ;;
-        *)
-            kernel_execute "${INPUT[@]}"
-            ;;
+        *) kernel_execute "${INPUT[@]}" ;;
     esac
-
     echo
 done
