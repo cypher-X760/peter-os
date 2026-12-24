@@ -5,7 +5,8 @@
 # Usage: bash tests/run.sh
 
 cd "$(dirname "$0")/.." || exit 1
-
+# Tests write into data/, which does not exist in a fresh clone.
+mkdir -p data || exit 1
 . tests/helpers.sh
 
 total_passed=0
