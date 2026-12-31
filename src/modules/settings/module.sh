@@ -5,14 +5,14 @@
 . src/modules/settings/lib.sh
 
 show_settings() {
-    print_header "Peter OS Settings"
+    print_header "CYPhERX OS Settings"
     echo "Username : $(get_setting USERNAME)"
     echo "Theme    : $(get_setting THEME)"
     echo
     echo "Usage:"
-    echo "  peter settings get <key>"
-    echo "  peter settings set <key> <value>"
-    echo "  peter settings theme [name]"
+    echo "  cypherx settings get <key>"
+    echo "  cypherx settings set <key> <value>"
+    echo "  cypherx settings theme [name]"
 }
 
 list_themes() {
@@ -34,7 +34,7 @@ list_themes() {
 case "$1" in
     get)
         if [ -z "$2" ]; then
-            echo "Usage: peter settings get <key>"
+            echo "Usage: cypherx settings get <key>"
             exit 1
         fi
 
@@ -42,7 +42,7 @@ case "$1" in
         ;;
     set)
         if [ -z "$2" ] || [ -z "$3" ]; then
-            echo "Usage: peter settings set <key> <value>"
+            echo "Usage: cypherx settings set <key> <value>"
             exit 1
         fi
 

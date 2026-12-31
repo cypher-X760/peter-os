@@ -1,7 +1,7 @@
-Peter OS Engineering Constitution
+CYPhERX OS Engineering Constitution
 
-Project: Peter OS
-Repository: "peter-os"
+Project: CYPhERX OS
+Repository: "cypherx-os"
 Current Version: v1.0.0
 Status: Active Development
 
@@ -9,7 +9,7 @@ Status: Active Development
 
 Purpose
 
-Peter OS exists to build a modular, beautiful, and productive command-line operating environment for Termux while serving as a long-term software engineering learning project.
+CYPhERX OS exists to build a modular, beautiful, and productive command-line operating environment for Termux while serving as a long-term software engineering learning project.
 
 The goal is not merely to write shell scripts.
 
@@ -149,7 +149,7 @@ A task is complete only if:
 
 Continuous Improvement
 
-Peter OS is expected to evolve.
+CYPhERX OS is expected to evolve.
 
 Engineering decisions may change when a better approach is discovered, but changes should be deliberate, documented, and justified.
 

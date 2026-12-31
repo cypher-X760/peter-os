@@ -16,6 +16,6 @@ has_command() {
             ;;
     esac
 
-    # Peter OS modules and plugins
+    # CYPhERX OS modules and plugins
     module_exists "$cmd"
 }

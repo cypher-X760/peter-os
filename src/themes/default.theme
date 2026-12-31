@@ -1,4 +1,4 @@
-# Default Peter OS Theme
+# Default CYPhERX OS Theme
 
 HEADER=$'\033[1;36m'
 SUCCESS=$'\033[1;32m'

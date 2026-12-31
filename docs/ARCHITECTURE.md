@@ -1,6 +1,6 @@
-# Peter OS Architecture
+# CYPhERX OS Architecture
 
-Peter OS is a modular command-line environment built on Termux.
+CYPhERX OS is a modular command-line environment built on Termux.
 It is written in Bash and organised as a small operating-system-like
 layered system: a launcher, a kernel, core services, and independent
 modules.
@@ -10,12 +10,12 @@ modules.
 ## Directory Layout
 
 ```text
-peter-os/
+cypherx-os/
 ├── scripts/
-│   └── peter-os            # Boot entry point
+│   └── cypherx-os            # Boot entry point
 ├── src/
-│   ├── launcher/peter      # Entry point (command mode)
-│   ├── shell/peter-shell.sh# Interactive shell
+│   ├── launcher/cypherx      # Entry point (command mode)
+│   ├── shell/cypherx-shell.sh# Interactive shell
 │   ├── core/               # Core services
 │   ├── modules/            # Feature modules
 │   └── themes/             # Theme definitions
@@ -55,18 +55,18 @@ peter-os/
 
 ### Boot Command
 
-`scripts/peter-os` is the entry point from a terminal. With no
+`scripts/cypherx-os` is the entry point from a terminal. With no
 arguments it boots the interactive shell; with arguments it runs a
 single module command. It resolves the project root from its own
 location, so it works from any directory (symlink it into
-`$PREFIX/bin` to use it as `peter-os`).
+`$PREFIX/bin` to use it as `cypherx-os`).
 
 ### Launcher
 
-`src/launcher/peter` is the entry point for command mode:
+`src/launcher/cypherx` is the entry point for command mode:
 
 ```bash
-peter <module> [command] [options]
+cypherx <module> [command] [options]
 ```
 
 It loads the core services, resolves the theme, and either loads the
@@ -74,7 +74,7 @@ requested module or lists the available ones.
 
 ### Interactive Shell
 
-`src/shell/peter-shell.sh` provides the persistent `PeterOS>` prompt.
+`src/shell/cypherx-shell.sh` provides the persistent `CYPhERX>` prompt.
 It keeps command history, handles built-in commands (`help`, `history`,
 `version`, `about`, `clear`, `exit`), and passes everything else to the
 kernel.
@@ -127,7 +127,7 @@ manager. A module must have exactly one primary responsibility.
 
 ## Plugins
 
-Plugins extend Peter OS without touching the core tree. They live in
+Plugins extend CYPhERX OS without touching the core tree. They live in
 `data/plugins/<name>/` and follow the same contract as modules:
 
 - `module.sh`  — entry point
@@ -141,18 +141,18 @@ its directory.
 Plugins are managed with:
 
 ```bash
-peter plugin list
-peter plugin info <name>
-peter plugin enable <name>
-peter plugin disable <name>
+cypherx plugin list
+cypherx plugin info <name>
+cypherx plugin enable <name>
+cypherx plugin disable <name>
 ```
 
 Packages are installed from a plugin directory or a `.tar.gz` archive:
 
 ```bash
-peter pkg list
-peter pkg install <path>
-peter pkg remove <name>
+cypherx pkg list
+cypherx pkg install <path>
+cypherx pkg remove <name>
 ```
 
 ---
@@ -192,7 +192,7 @@ An unknown theme falls back to `default`.
 
 - `data/` holds persistent user data: tasks, notes, study list,
   aliases, and settings.
-- `logs/` holds runtime logs (`peter.log`, `history.log`).
+- `logs/` holds runtime logs (`cypherx.log`, `history.log`).
 
 Both are plain text so they can be inspected and edited by hand.
 
@@ -200,7 +200,7 @@ Both are plain text so they can be inspected and edited by hand.
 
 ## Conventions
 
-- All paths are relative to the project root; run Peter OS from there.
+- All paths are relative to the project root; run CYPhERX OS from there.
 - Output is rendered through `src/core/ui.sh` (`print_header`,
   `print_success`, `print_error`, `print_warning`) so themes apply
   everywhere.

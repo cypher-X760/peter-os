@@ -1,9 +1,9 @@
-# Peter OS Changelog
+# CYPhERX OS Changelog
 
 ## Unreleased
 
 ### Added
-- `peter-os` boot command: boots the interactive shell from any
+- `cypherx-os` boot command: boots the interactive shell from any
   directory, or runs a single module command
 
 ## v1.0.0
@@ -61,12 +61,12 @@ First stable release.
 ## v0.4.0
 
 ### Added
-- Plugin system: plugins live in `data/plugins` and extend Peter OS
+- Plugin system: plugins live in `data/plugins` and extend CYPhERX OS
   without modifying the core tree
-- `peter plugin` module (list, info, enable, disable)
+- `cypherx plugin` module (list, info, enable, disable)
 - Package manager: install plugins from a directory or a `.tar.gz`
   archive and remove them again
-- `peter pkg` module (list, install, remove)
+- `cypherx pkg` module (list, install, remove)
 
 
 ## v0.3.0

@@ -9,7 +9,7 @@ case "$1" in
 
         if [ -z "$2" ]; then
             echo "Usage:"
-            echo "  peter module info <module>"
+            echo "  cypherx module info <module>"
             exit 1
         fi
 
@@ -22,7 +22,7 @@ list)
 
     *)
 
-        print_header "Peter OS Module Manager"
+        print_header "CYPhERX OS Module Manager"
         echo "Available commands:"
         echo "  module list"
         echo "  module info <module>"

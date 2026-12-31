@@ -10,4 +10,4 @@ assert_contains "$out" "not found" "missing module reports an error"
 
 out=$(load_module help)
 assert_exit_code 0 $? "loads the help module"
-assert_contains "$out" "Peter OS Help" "help module runs"
+assert_contains "$out" "CYPhERX OS Help" "help module runs"

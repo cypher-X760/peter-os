@@ -10,7 +10,7 @@ kernel_execute() {
 command=$(resolve_alias "$command")
     if has_command "$command"; then
 
-        ./src/launcher/peter "$command" "$@"
+        ./src/launcher/cypherx "$command" "$@"
 
  else
 

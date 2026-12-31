@@ -11,12 +11,18 @@ get_config() {
     if [ -z "$key" ]; then
         return 1
     fi
+    case "$key" in
+        [A-Z_]* ) ;;
+        *) return 1 ;;
+    esac
+    case "$key" in *[!A-Z0-9_]*) return 1 ;; esac
 
     if [ ! -f "$CONFIG_FILE" ]; then
         return 1
     fi
 
-    line=$(grep "^$key=" "$CONFIG_FILE") || return 1
+    line=$(awk -v key="$key" 'index($0, key "=") == 1 { print; exit }' "$CONFIG_FILE") || return 1
+    [ -n "$line" ] || return 1
     printf '%s\n' "$line" | cut -d'=' -f2-
 }
 

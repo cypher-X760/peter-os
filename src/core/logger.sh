@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
 # =====================================================
-# Peter OS Core Logger
+# CYPhERX OS Core Logger
 # -----------------------------------------------------
 # Central logging service used by every module.
 #
@@ -13,7 +13,7 @@
 # =====================================================
 
 readonly LOG_DIR="logs"
-readonly LOG_FILE="$LOG_DIR/peter.log"
+readonly LOG_FILE="$LOG_DIR/cypherx.log"
 
 # -----------------------------------------------------
 # Ensure the logging environment exists.

@@ -21,7 +21,7 @@ show_banner() {
     VERSION=$(cat VERSION)
 
     echo -e "${HEADER}══════════════════════════════════════${RESET}"
-    echo -e "${HEADER}            PETER OS${RESET}"
+    echo -e "${HEADER}            CYPHERX OS${RESET}"
     echo -e "${HEADER}══════════════════════════════════════${RESET}"
     echo
     echo "👋 Welcome back, $(current_user)."

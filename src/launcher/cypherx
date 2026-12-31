@@ -9,7 +9,7 @@ load_theme
 
 VERSION=$(cat VERSION)
 echo "=================================="
-echo "        Peter OS v$VERSION"
+echo "        CYPhERX OS v$VERSION"
 echo "=================================="
 echo
 

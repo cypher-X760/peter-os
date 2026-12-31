@@ -1,4 +1,4 @@
-# Peter OS Future Ideas
+# CYPhERX OS Future Ideas
 
 Ideas that are not part of the current milestone live here so they are
 not lost and not implemented prematurely.

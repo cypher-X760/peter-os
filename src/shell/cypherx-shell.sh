@@ -15,7 +15,7 @@ echo
 
 while true
 do
-    printf "${PROMPT_COLOR}PeterOS>${RESET} "
+    printf "${PROMPT_COLOR}CYPhERX>${RESET} "
     if ! IFS= read -r LINE; then break; fi
 
     if ! parse_input "$LINE"; then
@@ -33,17 +33,17 @@ do
     case "$cmd" in
         exit)
             echo
-            echo "Leaving Peter OS..."
+            echo "Leaving CYPhERX OS..."
             break
             ;;
         version)
             echo
-            echo "Peter OS Version $(cat VERSION)"
+            echo "CYPhERX OS Version $(cat VERSION)"
             ;;
         about)
             echo
             echo "=================================="
-            echo "About Peter OS"
+            echo "About CYPhERX OS"
             echo "=================================="
             echo
             echo "Developer : Peter Mbui"

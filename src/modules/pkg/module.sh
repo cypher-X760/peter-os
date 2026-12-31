@@ -15,11 +15,11 @@ case "$1" in
         package_remove "$2"
         ;;
     *)
-        print_header "Peter OS Package Manager"
+        print_header "CYPhERX OS Package Manager"
         echo "Usage:"
-        echo "  peter pkg list"
-        echo "  peter pkg install <path>"
-        echo "  peter pkg remove <name>"
+        echo "  cypherx pkg list"
+        echo "  cypherx pkg install <path>"
+        echo "  cypherx pkg remove <name>"
         echo
         echo "Install from a plugin directory or a .tar.gz archive."
         echo "Installed plugins live in $PLUGIN_DIR."

@@ -22,25 +22,25 @@ parse_input 'cmd "unterminated'
 assert_exit_code 2 $? "unmatched quotes are rejected"
 
 # Metacharacters are ordinary data, never evaluated as shell code.
-SENTINEL="$TMPDIR/peter-os-parser-sentinel"
+SENTINEL="$TMPDIR/cypherx-os-parser-sentinel"
 parse_input "cmd \$(touch '$SENTINEL')"
 assert_path_missing "$SENTINEL" "command substitutions are not executed"
 
-out=$(printf 'version\nexit\n' | bash src/shell/peter-shell.sh 2>/dev/null)
-assert_contains "$out" "Peter OS Version" "version command works"
-assert_contains "$out" "Leaving Peter OS" "exit command works"
+out=$(printf 'version\nexit\n' | bash src/shell/cypherx-shell.sh 2>/dev/null)
+assert_contains "$out" "CYPhERX OS Version" "version command works"
+assert_contains "$out" "Leaving CYPhERX OS" "exit command works"
 
-out=$(printf '' | timeout 10 bash src/shell/peter-shell.sh 2>/dev/null)
+out=$(printf '' | timeout 10 bash src/shell/cypherx-shell.sh 2>/dev/null)
 assert_exit_code 0 $? "exits cleanly on EOF"
 
-out=$(printf 'history last\nexit\n' | bash src/shell/peter-shell.sh 2>/dev/null)
+out=$(printf 'history last\nexit\n' | bash src/shell/cypherx-shell.sh 2>/dev/null)
 assert_contains "$out" "Last Command" "history last works"
 
-out=$(printf 'nosuchcmd\nexit\n' | bash src/shell/peter-shell.sh 2>/dev/null)
+out=$(printf 'nosuchcmd\nexit\n' | bash src/shell/cypherx-shell.sh 2>/dev/null)
 assert_contains "$out" "Unknown command" "unknown commands are reported"
 
-out=$(printf 'history search Peter OS\nexit\n' | bash src/shell/peter-shell.sh 2>/dev/null)
+out=$(printf 'history search CYPhERX OS\nexit\n' | bash src/shell/cypherx-shell.sh 2>/dev/null)
 assert_contains "$out" "Search Results" "history search works"
 
-out=$(printf 'about "unterminated\nexit\n' | bash src/shell/peter-shell.sh 2>/dev/null)
+out=$(printf 'about "unterminated\nexit\n' | bash src/shell/cypherx-shell.sh 2>/dev/null)
 assert_contains "$out" "Unmatched quote" "interactive shell reports unmatched quotes"

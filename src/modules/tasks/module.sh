@@ -17,7 +17,7 @@ log_info "Task added: $2"
 echo "Task added successfully."
     ;;
 list)
-    print_header "Peter OS Tasks"
+    print_header "CYPhERX OS Tasks"
 
     nl -w1 -s". " data/tasks.txt
     ;;
@@ -48,7 +48,7 @@ log_info "Task completed: $TASK"
     ;;
     
       *)
-    echo "Peter OS Tasks"
+    echo "CYPhERX OS Tasks"
     echo
     echo "Available commands:"
     echo "  tasks add \"Task Name\""

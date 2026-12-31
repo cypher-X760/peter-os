@@ -15,6 +15,14 @@ load_theme() {
         set_config THEME "$THEME" >/dev/null
     fi
 
+    # Theme names must be a single safe filename component.
+    case "$THEME" in
+        ''|*[!A-Za-z0-9_-]*)
+            echo "⚠️  Invalid theme name, falling back to default."
+            THEME="default"
+            ;;
+    esac
+
     theme_file="src/themes/$THEME.theme"
 
     if [ ! -f "$theme_file" ]; then

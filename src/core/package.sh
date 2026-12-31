@@ -76,7 +76,7 @@ package_validate_archive() {
 
 package_install() {
     local source="$1" src name tmp="" target stage=""
-    if [ -z "$source" ]; then echo "Usage: peter pkg install <path>"; return 1; fi
+    if [ -z "$source" ]; then echo "Usage: cypherx pkg install <path>"; return 1; fi
     if [ ! -e "$source" ]; then echo "❌ Package source not found: $source"; return 1; fi
 
     case "$source" in
@@ -115,7 +115,7 @@ package_install() {
     target="$PLUGIN_DIR/$name"
     if [ -e "$target" ] || [ -L "$target" ]; then
         echo "❌ Plugin already installed: $name"
-        echo "   Remove it first: peter pkg remove $name"
+        echo "   Remove it first: cypherx pkg remove $name"
         [ -n "$tmp" ] && rm -rf -- "$tmp"; return 1
     fi
 
@@ -139,7 +139,7 @@ package_install() {
 
 package_remove() {
     local name="$1" target
-    if ! plugin_name_valid "$name"; then echo "Usage: peter pkg remove <name>"; return 1; fi
+    if ! plugin_name_valid "$name"; then echo "Usage: cypherx pkg remove <name>"; return 1; fi
     target="$PLUGIN_DIR/$name"
     if [ -L "$target" ] || [ ! -d "$target" ]; then
         echo "❌ Plugin not installed or unsafe target: $name"; return 1

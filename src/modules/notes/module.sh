@@ -17,7 +17,7 @@ case "$1" in
         echo "Note saved."
         ;;
 list)
-    print_header "Peter OS Notes"
+    print_header "CYPhERX OS Notes"
 
     if [ ! -s data/notes.txt ]; then
         echo "No notes saved yet."
@@ -46,9 +46,9 @@ search)
         exit 0
     fi
 
-    if grep -qi "$2" data/notes.txt; then
+    if grep -Fqi -- "$2" data/notes.txt; then
 
-    grep -i "$2" data/notes.txt | while IFS="|" read -r DATE NOTE
+    grep -Fi -- "$2" data/notes.txt | while IFS="|" read -r DATE NOTE
     do
         echo "[$DATE]"
         echo "$NOTE"
@@ -66,7 +66,7 @@ fi
 ;;
 
 *)
-    echo "Peter OS Notes"
+    echo "CYPhERX OS Notes"
     echo
     echo "Available commands:"
     echo '  notes add "Your note"'

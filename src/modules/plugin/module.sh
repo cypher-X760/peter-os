@@ -6,14 +6,14 @@
 . src/core/plugin.sh
 
 show_usage() {
-    print_header "Peter OS Plugins"
+    print_header "CYPhERX OS Plugins"
     echo "Plugin directory: $PLUGIN_DIR"
     echo
     echo "Usage:"
-    echo "  peter plugin list"
-    echo "  peter plugin info <name>"
-    echo "  peter plugin enable <name>"
-    echo "  peter plugin disable <name>"
+    echo "  cypherx plugin list"
+    echo "  cypherx plugin info <name>"
+    echo "  cypherx plugin enable <name>"
+    echo "  cypherx plugin disable <name>"
     echo
     echo "A plugin is a directory containing module.sh and module.conf."
     echo "Drop one into $PLUGIN_DIR to make it available."
@@ -55,7 +55,7 @@ case "$1" in
         ;;
     info)
         if [ -z "$2" ]; then
-            echo "Usage: peter plugin info <name>"
+            echo "Usage: cypherx plugin info <name>"
             exit 1
         fi
 
@@ -82,7 +82,7 @@ case "$1" in
         ;;
     enable)
         if [ -z "$2" ]; then
-            echo "Usage: peter plugin enable <name>"
+            echo "Usage: cypherx plugin enable <name>"
             exit 1
         fi
 
@@ -90,7 +90,7 @@ case "$1" in
         ;;
     disable)
         if [ -z "$2" ]; then
-            echo "Usage: peter plugin disable <name>"
+            echo "Usage: cypherx plugin disable <name>"
             exit 1
         fi
 

@@ -38,11 +38,11 @@ has_command hello
 assert_exit_code 0 $? "parser accepts plugin commands"
 
 # A path-like command must not escape src/modules through the core lookup.
-mkdir -p src/peter-os-test-outside
-printf '#!/bin/sh\n' > src/peter-os-test-outside/module.sh
-module_dir ../peter-os-test-outside >/dev/null
+mkdir -p src/cypherx-os-test-outside
+printf '#!/bin/sh\n' > src/cypherx-os-test-outside/module.sh
+module_dir ../cypherx-os-test-outside >/dev/null
 assert_exit_code 1 $? "module lookup rejects traversal before checking core modules"
-rm -rf src/peter-os-test-outside
+rm -rf src/cypherx-os-test-outside
 
 # Symlinked plugin directories must not be treated as installed plugins.
 ln -s "$PLUGIN_DIR/hello" "$PLUGIN_DIR/linked"

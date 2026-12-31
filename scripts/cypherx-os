@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-# Peter OS boot entry point.
+# CYPhERX OS boot entry point.
 # No arguments: boot the interactive shell.
 # With arguments: run a single module command.
 
@@ -11,7 +11,7 @@ cd "$ROOT" || exit 1
 mkdir -p data || exit 1
 
 if [ "$#" -gt 0 ]; then
-    exec ./src/launcher/peter "$@"
+    exec ./src/launcher/cypherx "$@"
 fi
 
-exec bash src/shell/peter-shell.sh
+exec bash src/shell/cypherx-shell.sh

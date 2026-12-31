@@ -24,7 +24,7 @@ case "$1" in
         fi
         ;;
     *)
-        echo "Peter OS Study"
+        echo "CYPhERX OS Study"
         echo
         echo "Available commands:"
         echo "  study list"

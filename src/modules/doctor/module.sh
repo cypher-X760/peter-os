@@ -7,10 +7,10 @@ HEALTH=0
 
 echo
 echo "=================================="
-echo "Peter OS Doctor"
+echo "CYPhERX OS Doctor"
 echo "=================================="
 echo
-echo "Checking Peter OS..."
+echo "Checking CYPhERX OS..."
 echo
 
 for dir in src data docs

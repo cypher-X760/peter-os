@@ -1,4 +1,4 @@
-Peter OS
+CYPhERX OS
 
 A modular command-line operating environment for Termux.
 ## Requirements
@@ -12,17 +12,29 @@ A modular command-line operating environment for Termux.
 
 ```bash
 pkg install git
-git clone https://github.com/cypher-X760/peter-os.git
-cd peter-os
+git clone https://github.com/cypher-X760/cypherx-os.git
+cd cypherx-os
 ```
 
 ## Usage
 
 ```bash
-./scripts/peter-os                        # interactive shell
-./scripts/peter-os tasks add "Read ch. 5" # run a single command
-./scripts/peter-os doctor                 # health check
+./scripts/cypherx-os                        # interactive shell
+./scripts/cypherx-os tasks add "Read ch. 5" # run a single command
+./scripts/cypherx-os doctor                 # health check
 ```
+
+The `scripts/cypherx-os` entry point resolves the installation directory from
+its own location, so it can be launched from any working directory. Internal
+scripts are implementation details; use this entry point for reliable path
+handling.
+
+## Security notes
+
+- Install plugins only from sources you trust: plugin module scripts execute
+  as your Termux user.
+- Theme names are restricted to safe filename characters before loading.
+- Note search uses literal text matching rather than regular expressions.
 
 On a new install, `doctor` may report missing data files and
 no username. The data files are created as you use each module.
@@ -36,7 +48,7 @@ bash tests/run.sh
 
 Vision
 
-Peter OS is a long-term software engineering project that transforms Termux into a beautiful, productive, modular, and extensible command-line environment.
+CYPhERX OS is a long-term software engineering project that transforms Termux into a beautiful, productive, modular, and extensible command-line environment.
 
 It is designed not to replace Android or Linux, but to enhance the developer experience on top of Termux while serving as a practical platform for learning software engineering through real-world project development.
 
@@ -54,7 +66,7 @@ Objectives
 
 Engineering Philosophy
 
-Peter OS is guided by a few core principles:
+CYPhERX OS is guided by a few core principles:
 
 - Simplicity over complexity.
 - Quality over speed.
@@ -70,7 +82,7 @@ Current Version: v1.0.0
 
 Current Milestone: Genesis
 
-Peter OS 1.0 is released: every module is implemented and smoke
+CYPhERX OS 1.0 is released: every module is implemented and smoke
 tested, the interactive shell is hardened, and the test suite covers
 core services, plugins, packages, modules, and the shell itself.
 
@@ -97,7 +109,7 @@ Establish engineering standards, documentation, repository structure, and versio
 
 Phase 1 — Framework
 
-Design the architecture and core framework of Peter OS.
+Design the architecture and core framework of CYPhERX OS.
 
 Phase 2 — Core
 
@@ -117,7 +129,7 @@ Improve testing, documentation, and overall reliability.
 
 Phase 6 — Genesis
 
-Release Peter OS v1.0.0 as the first stable version.
+Release CYPhERX OS v1.0.0 as the first stable version.
 
 ---
 

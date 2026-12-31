@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-# Shared helpers for the Peter OS test suite.
+# Shared helpers for the CYPhERX OS test suite.
 
 TESTS_RUN=0
 TESTS_PASSED=0
